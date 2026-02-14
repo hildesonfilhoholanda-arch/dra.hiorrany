@@ -10,11 +10,13 @@ import {
   Instagram, 
   LayoutDashboard,
   ArrowRight,
-  // Fix: Added missing icons used in the page
   Smile,
-  Phone
+  Phone,
+  Star,
+  ChevronDown,
+  MessageCircle
 } from 'lucide-react';
-import { CLINIC_INFO } from '../constants';
+import { CLINIC_INFO, TESTIMONIALS, FAQS } from '../constants';
 import { User as UserType, UserRole } from '../types';
 
 interface Props {
@@ -23,129 +25,134 @@ interface Props {
 
 const HomePage: React.FC<Props> = ({ currentUser }) => {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col animate-fade-in">
       {/* Hero Section */}
-      <section className="relative h-[500px] overflow-hidden">
-        <img 
-          src="https://picsum.photos/seed/dental1/1600/900" 
-          alt="Clínica Odontológica" 
-          className="w-full h-full object-cover brightness-[0.4]"
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Sorriso Saudável,<br/>Vida Feliz.</h1>
-          <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl">
-            Sua saúde bucal em mãos de quem entende. Agende agora sua avaliação com a Dra. Hiorrany Holanda em Iguatu.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
-            <Link to="/scheduling" className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
-              <Calendar size={20} /> Agendar Consulta
-            </Link>
-            {!currentUser && (
-              <Link to="/login" className="flex-1 bg-white hover:bg-gray-100 text-gray-900 font-bold py-4 px-8 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
-                <User size={20} /> Área do Paciente
+      <section className="relative h-[650px] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1629909608135-ca40f353686e?auto=format&fit=crop&q=80&w=2000" 
+            className="w-full h-full object-cover"
+            alt="Clínica"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-blue-900/40"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-6 w-full text-white">
+          <div className="max-w-2xl">
+            <span className="inline-block bg-blue-500/20 backdrop-blur-md px-4 py-1 rounded-full text-sm font-bold text-blue-200 mb-6 uppercase tracking-widest">
+              Referência em Iguatu
+            </span>
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+              Seu melhor <br/><span className="text-blue-400 text-shadow-glow">sorriso</span> começa aqui.
+            </h1>
+            <p className="text-xl text-gray-200 mb-10 leading-relaxed">
+              Equipe especializada, tecnologia de ponta e o carinho que você merece. Agende sua consulta em menos de 2 minutos.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/scheduling" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-xl hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                <Calendar size={20} /> Agendar Agora
               </Link>
-            )}
+              {!currentUser && (
+                <Link to="/login" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-bold py-4 px-10 rounded-2xl transition-all flex items-center justify-center gap-2">
+                  <User size={20} /> Área do Paciente
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Profile Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      {/* Stats Bar */}
+      <section className="bg-white py-12 border-b border-gray-100">
+        <div className="max-w-4xl mx-auto px-6 grid grid-cols-2 gap-8 text-center">
+          <div>
+            <p className="text-3xl font-black text-blue-600">5k+</p>
+            <p className="text-sm text-gray-500 font-medium">Pacientes Felizes</p>
+          </div>
+          <div>
+            <p className="text-3xl font-black text-blue-600">Iguatu</p>
+            <p className="text-sm text-gray-500 font-medium">Unidade Central</p>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
           <div className="relative">
-            <div className="absolute -top-4 -left-4 w-64 h-64 bg-blue-100 rounded-2xl -z-10"></div>
+            <div className="absolute -top-6 -left-6 w-32 h-32 bg-blue-100 rounded-3xl -z-10 animate-pulse"></div>
             <img 
-              src="https://picsum.photos/seed/doctor/600/600" 
-              alt="Dra. Hiorrany Holanda" 
-              className="rounded-2xl shadow-2xl w-full"
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800" 
+              alt="Dra. Hiorrany" 
+              className="rounded-[2.5rem] shadow-2xl w-full rotate-2 hover:rotate-0 transition-transform duration-500"
             />
           </div>
           <div>
-            <span className="text-blue-600 font-bold tracking-widest uppercase text-sm mb-2 block">Conheça a especialista</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{CLINIC_INFO.doctor}</h2>
-            <p className="text-gray-500 mb-2 font-medium">{CLINIC_INFO.specialty} — CRO {CLINIC_INFO.cro}</p>
-            <p className="text-gray-600 leading-relaxed mb-6">
-              Com anos de experiência em ortodontia e estética dental, a Dra. Hiorrany Holanda dedica-se a transformar vidas através do sorriso. Na Dental Solutions, utilizamos as tecnologias mais modernas para garantir um tratamento seguro, confortável e com resultados surpreendentes.
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">{CLINIC_INFO.doctor}</h2>
+            <p className="text-blue-600 font-bold mb-4 uppercase tracking-widest text-sm">{CLINIC_INFO.specialty}</p>
+            <p className="text-gray-600 leading-relaxed text-lg mb-8">
+              "Acredito que um sorriso saudável pode mudar a autoestima de uma pessoa. Meu compromisso é oferecer tratamentos de alta precisão com o toque humano necessário para Iguatu."
             </p>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 bg-gray-50 rounded-xl">
-                <ShieldCheck className="text-blue-600 mb-2" />
-                <h4 className="font-bold text-gray-900">Ética e Segurança</h4>
-                <p className="text-sm text-gray-500">Protocolos rigorosos de biossegurança.</p>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center"><Smile size={14}/></div>
+                <span className="font-semibold text-gray-700">Graduada pelo Centro Universitário Unileão</span>
               </div>
-              <div className="p-4 bg-gray-50 rounded-xl">
-                <Smile className="text-blue-600 mb-2" />
-                <h4 className="font-bold text-gray-900">Humanização</h4>
-                <p className="text-sm text-gray-500">Atendimento acolhedor e personalizado.</p>
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center"><Smile size={14}/></div>
+                <span className="font-semibold text-gray-700">Especialista em Ortodontia e Estética</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Shortcuts */}
-      <section className="py-12 bg-gray-50">
+      {/* Testimonials */}
+      <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link to="/about" className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
-              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <Info size={24} />
-              </div>
-              <h3 className="font-bold text-lg mb-2">Sobre a Clínica</h3>
-              <p className="text-gray-500 text-sm mb-4">Conheça nossa estrutura e missão em Iguatu.</p>
-              <span className="text-blue-600 font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">Ver mais <ArrowRight size={14} /></span>
-            </Link>
-
-            <a href={`https://wa.me/${CLINIC_INFO.whatsapp}`} target="_blank" className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
-              <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 mb-4 group-hover:bg-green-600 group-hover:text-white transition-colors">
-                <Phone size={24} />
-              </div>
-              <h3 className="font-bold text-lg mb-2">Contato</h3>
-              <p className="text-gray-500 text-sm mb-4">Fale conosco pelo WhatsApp ou Telefone.</p>
-              <span className="text-green-600 font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">Chamar agora <ArrowRight size={14} /></span>
-            </a>
-
-            <Link to="/scheduling" className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
-              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <Calendar size={24} />
-              </div>
-              <h3 className="font-bold text-lg mb-2">Agendamento</h3>
-              <p className="text-gray-500 text-sm mb-4">Escolha seu horário de forma rápida e segura.</p>
-              <span className="text-blue-600 font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">Agendar <ArrowRight size={14} /></span>
-            </Link>
-
-            {currentUser?.role === UserRole.ADMIN && (
-              <Link to="/admin" className="bg-blue-50 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group border border-blue-100">
-                <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white mb-4">
-                  <LayoutDashboard size={24} />
+          <h2 className="text-3xl font-bold text-center mb-16">O que nossos pacientes dizem</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={i} className="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:shadow-lg transition-shadow">
+                <div className="flex gap-1 mb-4 text-yellow-400">
+                  {[...Array(t.stars)].map((_, s) => <Star key={s} size={16} fill="currentColor" />)}
                 </div>
-                <h3 className="font-bold text-lg mb-2">Área Admin</h3>
-                <p className="text-blue-700 text-sm mb-4">Gerencie a agenda e os pacientes.</p>
-                <span className="text-blue-600 font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">Entrar <ArrowRight size={14} /></span>
-              </Link>
-            )}
-            
-            {!currentUser && (
-              <Link to="/login" className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
-                <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 mb-4 group-hover:bg-gray-600 group-hover:text-white transition-colors">
-                  <User size={24} />
-                </div>
-                <h3 className="font-bold text-lg mb-2">Paciente</h3>
-                <p className="text-gray-500 text-sm mb-4">Acesse seu histórico e agendamentos.</p>
-                <span className="text-gray-600 font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">Fazer Login <ArrowRight size={14} /></span>
-              </Link>
-            )}
+                <p className="text-gray-600 mb-6 italic">"{t.text}"</p>
+                <p className="font-bold text-gray-900">{t.name}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Location Bar */}
-      <section className="bg-blue-600 text-white py-4 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-12 whitespace-nowrap">
-          <div className="flex items-center gap-2"><MapPin size={18} /> {CLINIC_INFO.address}</div>
-          <div className="flex items-center gap-2"><Instagram size={18} /> @{CLINIC_INFO.instagram}</div>
+      {/* FAQ */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-bold mb-12">Dúvidas Frequentes</h2>
+          <div className="space-y-4 text-left">
+            {FAQS.map((faq, i) => (
+              <details key={i} className="group bg-white rounded-2xl border border-gray-100 overflow-hidden transition-all">
+                <summary className="p-6 cursor-pointer font-bold text-gray-800 flex justify-between items-center list-none">
+                  {faq.q}
+                  <ChevronDown size={20} className="group-open:rotate-180 transition-transform" />
+                </summary>
+                <div className="px-6 pb-6 text-gray-600 leading-relaxed border-t border-gray-50 pt-4">
+                  {faq.a}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* CTA Floating WhatsApp */}
+      <a 
+        href={`https://wa.me/${CLINIC_INFO.whatsapp}`} 
+        target="_blank" 
+        className="fixed bottom-8 right-8 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all z-50 flex items-center justify-center"
+      >
+        <MessageCircle size={28} />
+      </a>
     </div>
   );
 };
