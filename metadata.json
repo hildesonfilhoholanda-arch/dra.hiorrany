@@ -1,0 +1,7 @@
+{
+  "name": "Dental Solutions - Dra. Hiorrany Holanda",
+  "description": "Sistema moderno de agendamento odontológico mobile-first para a clínica Dental Solutions em Iguatu, Ceará.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
